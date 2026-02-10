@@ -1,0 +1,427 @@
+/* ============================================
+   BURITI RODAS – Site Institucional
+   Identidade: preto + amarelo/dourado, automotivo
+   Mobile-first, responsivo
+   ============================================ */
+
+/* ---------- Variáveis (cores e tipografia) ---------- */
+:root {
+  --preto: #0d0d0d;
+  --preto-suave: #1a1a1a;
+  --amarelo: #f2c94c;
+  --amarelo-dourado: #e6b800;
+  --amarelo-hover: #ffd84d;
+  --branco: #f5f5f5;
+  --cinza: #888;
+  --fonte-titulo: "Bebas Neue", sans-serif;
+  --fonte-texto: "Oswald", sans-serif;
+  --transicao: 0.3s ease;
+}
+
+/* ---------- Reset e base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  font-weight: 400;
+  background-color: var(--preto);
+  color: var(--branco);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--amarelo);
+  text-decoration: none;
+  transition: color var(--transicao);
+}
+
+a:hover {
+  color: var(--amarelo-hover);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Container ---------- */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- Seções genéricas ---------- */
+.section {
+  padding: 3rem 0;
+}
+
+.section--dark {
+  background-color: var(--preto-suave);
+}
+
+.section__title {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  color: var(--amarelo);
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.02em;
+}
+
+/* ========== HEADER ========== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: rgba(13, 13, 13, 0.95);
+  border-bottom: 2px solid var(--amarelo);
+  transition: background-color var(--transicao);
+}
+
+.header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  color: var(--amarelo) !important;
+  letter-spacing: 0.05em;
+}
+
+.logo:hover {
+  color: var(--amarelo-hover) !important;
+}
+
+/* Menu mobile: hambúrguer */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--amarelo);
+  transition: var(--transicao);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100vh;
+  background-color: var(--preto);
+  border-left: 2px solid var(--amarelo);
+  padding: 5rem 1.5rem 1.5rem;
+  transform: translateX(100%);
+  transition: transform var(--transicao);
+}
+
+.nav.is-open {
+  transform: translateX(0);
+}
+
+.nav__list {
+  list-style: none;
+}
+
+.nav__list li {
+  margin-bottom: 0.5rem;
+}
+
+.nav__link {
+  display: block;
+  padding: 0.6rem 0;
+  font-size: 1.1rem;
+  color: var(--branco);
+  border-bottom: 1px solid rgba(242, 201, 76, 0.2);
+}
+
+.nav__link:hover {
+  color: var(--amarelo);
+}
+
+/* Desktop: menu em linha */
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav {
+    position: static;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: none;
+    padding: 0;
+    transform: none;
+  }
+
+  .nav.is-open {
+    transform: none;
+  }
+
+  .nav__list {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .nav__list li {
+    margin-bottom: 0;
+  }
+
+  .nav__link {
+    padding: 0.25rem 0;
+    border: none;
+    font-size: 1rem;
+  }
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--preto);
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, var(--preto) 100%);
+  padding: 6rem 1.25rem 4rem;
+  text-align: center;
+}
+
+.hero__content {
+  max-width: 700px;
+}
+
+.hero__title {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  color: var(--amarelo);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  margin-bottom: 1rem;
+}
+
+.hero__subtitle {
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  color: var(--cinza);
+  margin-bottom: 2rem;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 1.8rem;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transicao), transform 0.2s ease;
+}
+
+.btn--primary {
+  background-color: var(--amarelo);
+  color: var(--preto);
+}
+
+.btn--primary:hover {
+  background-color: var(--amarelo-hover);
+  transform: translateY(-2px);
+}
+
+.btn--whatsapp {
+  background-color: #25d366;
+  color: #fff;
+  margin-top: 0.5rem;
+}
+
+.btn--whatsapp:hover {
+  background-color: #2ee66d;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ========== SOBRE ========== */
+.sobre__content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.sobre__content p {
+  margin-bottom: 1rem;
+  color: var(--branco);
+  font-size: 1.05rem;
+}
+
+.sobre__content strong {
+  color: var(--amarelo);
+}
+
+/* ========== SERVIÇOS (cards) ========== */
+.servicos__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--preto);
+  border: 2px solid rgba(242, 201, 76, 0.3);
+  padding: 1.5rem;
+  text-align: center;
+  transition: border-color var(--transicao), transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--amarelo);
+  transform: translateY(-4px);
+}
+
+.card__icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.card__title {
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+  color: var(--amarelo);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.card__text {
+  color: var(--cinza);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 600px) {
+  .servicos__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .servicos__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ========== PRODUTOS ========== */
+.produtos__intro {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  color: var(--cinza);
+  font-size: 1.05rem;
+}
+
+.produtos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.produto-card {
+  width: 100%;
+  max-width: 280px;
+}
+
+.produto-card__img {
+  aspect-ratio: 1;
+  border: 2px solid rgba(242, 201, 76, 0.3);
+  margin-bottom: 0.75rem;
+}
+
+.produto-card__label {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  color: var(--amarelo);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ========== CONTATO ========== */
+.contato__content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contato__item {
+  margin-bottom: 1.25rem;
+  color: var(--branco);
+}
+
+.contato__link {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.contato__endereco {
+  line-height: 1.7;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background-color: var(--preto);
+  border-top: 2px solid var(--amarelo);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.footer__text {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  color: var(--amarelo);
+  letter-spacing: 0.03em;
+}
