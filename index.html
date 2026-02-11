@@ -15,7 +15,9 @@
   <!-- ========== HEADER ========== -->
   <header class="header" id="header">
     <div class="header__inner">
-      <a href="#inicio" class="logo">Buriti Rodas</a>
+      <a href="#inicio" class="logo">
+        <img src="logo.png" alt="Buriti Rodas" class="logo__img">
+      </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
         <span></span>
         <span></span>
@@ -35,7 +37,8 @@
 
   <main>
     <!-- ========== HERO (INÍCIO) ========== -->
-    <section class="hero" id="inicio">
+    <section class="hero" id="inicio" style="background-image: url('fachada.png');">
+      <div class="hero__overlay"></div>
       <div class="hero__content">
         <h1 class="hero__title">Buriti Rodas – Rodas, Pneus e Serviços Automotivos</h1>
         <p class="hero__subtitle">Qualidade e atendimento especializado para o seu veículo.</p>
@@ -61,28 +64,60 @@
       </div>
     </section>
 
+    <!-- ========== REEL / VÍDEO ========== -->
+    <section class="reel section section--dark" id="reel">
+      <div class="container">
+        <h2 class="section__title">Conheça a Buriti Rodas</h2>
+        <p class="reel__subtitle">Veja nossa estrutura, serviços e produtos em vídeo.</p>
+        <div class="reel__wrap">
+          <div class="reel__frame">
+            <video
+              class="reel__video"
+              src="video_reel.mp4"
+              controls
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              poster=""
+              aria-label="Vídeo apresentação da Buriti Rodas – serviços e produtos">
+              Seu navegador não suporta reprodução de vídeo.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== SERVIÇOS ========== -->
     <section class="servicos section section--dark" id="servicos">
       <div class="container">
         <h2 class="section__title">Serviços</h2>
         <div class="servicos__grid">
           <article class="card">
-            <div class="card__icon" aria-hidden="true">🛞</div>
+            <div class="card__img-wrap">
+              <img src="rodas.png" alt="" class="card__img">
+            </div>
             <h3 class="card__title">Venda de rodas</h3>
             <p class="card__text">Rodas originais e esportivas para todos os tipos de veículo.</p>
           </article>
           <article class="card">
-            <div class="card__icon" aria-hidden="true">🛞</div>
+            <div class="card__img-wrap">
+              <img src="pneus.png" alt="" class="card__img">
+            </div>
             <h3 class="card__title">Venda de pneus</h3>
             <p class="card__text">Pneus das principais marcas, para passeio, SUV e trabalho.</p>
           </article>
           <article class="card">
-            <div class="card__icon" aria-hidden="true">🔧</div>
+            <div class="card__img-wrap">
+              <img src="servicos.png" alt="" class="card__img">
+            </div>
             <h3 class="card__title">Montagem e balanceamento</h3>
             <p class="card__text">Serviço completo de montagem, balanceamento e geometria.</p>
           </article>
           <article class="card">
-            <div class="card__icon" aria-hidden="true">⚙️</div>
+            <div class="card__img-wrap">
+              <img src="servicos2.png" alt="" class="card__img">
+            </div>
             <h3 class="card__title">Serviços automotivos</h3>
             <p class="card__text">Demais serviços relacionados ao seu veículo, com qualidade e garantia.</p>
           </article>
@@ -100,16 +135,22 @@
         </p>
         <div class="produtos__grid">
           <div class="produto-card">
-            <div class="produto-card__img" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);"></div>
+            <div class="produto-card__img">
+              <img src="rodas.png" alt="Rodas">
+            </div>
             <p class="produto-card__label">Rodas</p>
           </div>
           <div class="produto-card">
-            <div class="produto-card__img" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);"></div>
+            <div class="produto-card__img">
+              <img src="pneus.png" alt="Pneus">
+            </div>
             <p class="produto-card__label">Pneus</p>
           </div>
           <div class="produto-card">
-            <div class="produto-card__img" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);"></div>
-            <p class="produto-card__label">Acessórios</p>
+            <div class="produto-card__img">
+              <img src="servicos.png" alt="Serviços">
+            </div>
+            <p class="produto-card__label">Serviços</p>
           </div>
         </div>
       </div>
@@ -122,17 +163,17 @@
         <div class="contato__content">
           <p class="contato__item">
             <strong>Telefone:</strong>
-            <a href="tel:+553232594214" class="contato__link">(32) 3259-4214</a>
+            <a href="tel:+553232594214" class="contato__link">(62) 99830-4214</a>
           </p>
           <p class="contato__item">
             <strong>WhatsApp:</strong>
-            <a href="https://wa.me/553232594214" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+            <a href="https://wa.me/5562998304214" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
               Falar no WhatsApp
             </a>
           </p>
           <p class="contato__item contato__endereco">
             <strong>Endereço:</strong><br>
-            [Endereço da loja – atualizar conforme necessário]
+            Av. Alexandre de Morais, 210 - Jardim Atlântico, Aparecida de Goiânia - GO, 74840-300
           </p>
         </div>
       </div>
